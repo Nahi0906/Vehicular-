@@ -1,0 +1,887 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificación Vehicular | Emisiones y Tecnología</title>
+
+  <style>
+    :root {
+      --blue: #1677ff;
+      --blue-dark: #0b1f3a;
+      --blue-deep: #102e55;
+      --blue-light: #eaf3ff;
+      --white: #ffffff;
+      --text: #1b2b40;
+      --gray: #64748b;
+      --background: #f4f8fc;
+      --border: #e1eaf4;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: var(--background);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: auto;
+      padding: 16px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--blue-dark);
+    }
+
+    .logo span {
+      color: var(--blue);
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 14px;
+      color: #43566e;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--blue);
+    }
+
+    .nav-button {
+      background: var(--blue);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 9px;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      color: white;
+      background:
+        linear-gradient(90deg,
+          rgba(8, 27, 54, 0.96) 0%,
+          rgba(8, 27, 54, 0.83) 48%,
+          rgba(8, 27, 54, 0.20) 100%),
+        url("https://cdn.autohaus.de/thumb_1200x675/media/5172/TUEV-Rheinland-WLTP-Rollenpruefstand.jpg")
+        center/cover;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: auto;
+      width: 100%;
+      padding: 70px 25px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(22,119,255,0.20);
+      border: 1px solid rgba(130,190,255,0.4);
+      color: #cce2ff;
+      padding: 7px 15px;
+      border-radius: 30px;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.15;
+      max-width: 680px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: #65aaff;
+    }
+
+    .hero p {
+      max-width: 600px;
+      color: #d6e4f6;
+      font-size: 17px;
+      margin-bottom: 30px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      background: var(--blue);
+      padding: 13px 23px;
+      border-radius: 10px;
+      font-weight: 700;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .hero-button:hover {
+      background: #005de0;
+      transform: translateY(-2px);
+    }
+
+    /* GENERAL SECTIONS */
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 75px 25px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-heading .tag {
+      color: var(--blue);
+      font-size: 13px;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(26px, 3vw, 38px);
+      color: var(--blue-dark);
+      margin: 10px 0;
+    }
+
+    .section-heading p {
+      color: var(--gray);
+      max-width: 720px;
+      margin: auto;
+    }
+
+    /* INTRO */
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .intro-image img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(16,46,85,0.13);
+    }
+
+    .intro-text h2 {
+      font-size: 31px;
+      color: var(--blue-dark);
+      margin-bottom: 18px;
+    }
+
+    .intro-text p {
+      color: var(--gray);
+      margin-bottom: 15px;
+    }
+
+    .info-box {
+      border-left: 4px solid var(--blue);
+      background: var(--blue-light);
+      padding: 18px;
+      border-radius: 0 12px 12px 0;
+      margin-top: 20px;
+    }
+
+    /* EQUIPMENT CARDS */
+    .equipment-section {
+      background: white;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(15,44,80,0.05);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 30px rgba(15,44,80,0.12);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 24px;
+    }
+
+    .card-number {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .card h3 {
+      color: var(--blue-dark);
+      font-size: 21px;
+      margin: 7px 0 12px;
+    }
+
+    .card p {
+      color: var(--gray);
+      font-size: 15px;
+    }
+
+    /* TABLES */
+    .table-wrapper {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 6px 22px rgba(15,44,80,0.04);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+
+    th {
+      background: var(--blue-deep);
+      color: white;
+      padding: 17px 20px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    td {
+      padding: 17px 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f7faff;
+    }
+
+    tbody tr:hover {
+      background: #edf5ff;
+    }
+
+    td strong {
+      color: var(--blue-dark);
+    }
+
+    .table-note {
+      background: #eaf3ff;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 20px;
+      color: #24476e;
+    }
+
+    .limit {
+      font-weight: 800;
+      color: #1264d8;
+    }
+
+    /* PROCESS */
+    .process {
+      background: var(--blue-dark);
+      color: white;
+    }
+
+    .process .section-heading h2 {
+      color: white;
+    }
+
+    .process .section-heading p {
+      color: #c8d8eb;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .step {
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.05);
+      border-radius: 16px;
+    }
+
+    .step-number {
+      width: 45px;
+      height: 45px;
+      border-radius: 12px;
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .step h3 {
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      font-size: 14px;
+      color: #c9d8e8;
+    }
+
+    /* IMPORTANT */
+    .important {
+      background: #fff8e7;
+      border: 1px solid #ffe1a1;
+      padding: 25px;
+      border-radius: 16px;
+      margin-top: 35px;
+    }
+
+    .important h3 {
+      color: #9b6200;
+      margin-bottom: 8px;
+    }
+
+    .important p {
+      color: #6e5524;
+    }
+
+    /* CONCLUSION */
+    .conclusion {
+      background: linear-gradient(135deg, #e9f3ff, #ffffff);
+      text-align: center;
+      border-radius: 20px;
+      padding: 45px 30px;
+      border: 1px solid var(--border);
+    }
+
+    .conclusion h2 {
+      color: var(--blue-dark);
+      margin-bottom: 15px;
+      font-size: 30px;
+    }
+
+    .conclusion p {
+      max-width: 800px;
+      margin: auto;
+      color: var(--gray);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #081a31;
+      color: #c4d2e2;
+      text-align: center;
+      padding: 35px 20px;
+    }
+
+    footer h3 {
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    footer p {
+      font-size: 14px;
+    }
+
+    .back-top {
+      display: inline-block;
+      margin-top: 18px;
+      color: #75b5ff;
+      font-weight: 700;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .steps {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .intro {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-image {
+        order: 2;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .nav {
+        flex-direction: column;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 13px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+
+      .hero {
+        min-height: 480px;
+      }
+
+      .hero-content {
+        padding: 55px 20px;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .cards,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        padding: 50px 18px;
+      }
+
+      .intro-image img {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header>
+    <div class="nav">
+      <a href="#inicio" class="logo">Auto<span>Check</span></a>
+
+      <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#equipos">Herramientas</a>
+        <a href="#parametros">Parámetros</a>
+        <a href="#limites">Límites</a>
+        <a href="#proceso" class="nav-button">Proceso</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <span class="hero-tag">Tecnología · Medio ambiente · Automóviles</span>
+
+      <h1>
+        Verificación vehicular:
+        <span>herramientas y parámetros</span>
+      </h1>
+
+      <p>
+        Conoce los equipos que se utilizan para evaluar las emisiones
+        contaminantes de los vehículos y verificar que cumplan con
+        los límites establecidos.
+      </p>
+
+      <a href="#equipos" class="hero-button">
+        Explorar herramientas →
+      </a>
+    </div>
+  </section>
+
+  <!-- INTRODUCTION -->
+  <section class="container">
+    <div class="intro">
+      <div class="intro-text">
+        <h2>¿Qué es la verificación vehicular?</h2>
+
+        <p>
+          La verificación vehicular es un procedimiento que permite evaluar
+          las emisiones contaminantes que producen los automóviles.
+          Su objetivo es comprobar que los vehículos se encuentren dentro
+          de los límites establecidos por las normas ambientales.
+        </p>
+
+        <p>
+          Durante este proceso se emplean instrumentos especializados
+          que analizan los gases de escape, revisan el sistema electrónico
+          del automóvil y, cuando corresponde, simulan condiciones de manejo.
+        </p>
+
+        <div class="info-box">
+          <strong>Objetivo principal:</strong>
+          reducir la contaminación atmosférica y contribuir a mejorar
+          la calidad del aire.
+        </div>
+      </div>
+
+      <div class="intro-image">
+        <img
+          src="https://www.calendariomexico.com/img/blog/MX/2026/7/verificacion-vehicular-calendario-costos-y-requisitos-para-el-segundo-semestre-en-cdmx-y-estado-de-mexico-pr5.jpg"
+          alt="Automóvil en un centro de verificación vehicular"
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPMENT -->
+  <section class="equipment-section" id="equipos">
+    <div class="container">
+      <div class="section-heading">
+        <span class="tag">Instrumentos de medición</span>
+        <h2>Herramientas utilizadas</h2>
+        <p>
+          Los equipos permiten analizar los gases, revisar los sistemas
+          electrónicos y medir el comportamiento del vehículo durante
+          determinadas pruebas.
+        </p>
+      </div>
+
+      <div class="cards">
+
+        <!-- GAS ANALYZER -->
+        <article class="card">
+          <img
+            src="https://immagini.alvolante.it/sites/default/files/styles/anteprima_discover/public/news_galleria/2020/11/revisione-auto-shutterstock_1015238401.jpg"
+            alt="Analizador de gases de escape"
+          >
+
+          <div class="card-content">
+            <span class="card-number">01 · MEDICIÓN DE EMISIONES</span>
+            <h3>Analizador de gases</h3>
+
+            <p>
+              Es la herramienta principal para medir los gases que salen
+              por el tubo de escape. Analiza sustancias como CO, HC,
+              CO₂ y O₂, ayudando a determinar si las emisiones cumplen
+              con los límites correspondientes.
+            </p>
+          </div>
+        </article>
+
+        <!-- OBD -->
+        <article class="card">
+          <img
+            src=https://cdn.shopify.com/s/files/1/0617/6823/7271/files/Como_Saber_si_un_Taller_Mecanico_es_Confiable_y_Profesional_Innyec_2.png?v=1751915292"
+            alt="Técnico utilizando un escáner OBD para diagnóstico vehicular"
+          >
+
+          <div class="card-content">
+            <span class="card-number">02 · DIAGNÓSTICO ELECTRÓNICO</span>
+            <h3>Escáner OBD</h3>
+
+            <p>
+              Se conecta al sistema electrónico del vehículo para revisar
+              códigos de falla, sensores, monitores del motor y el estado
+              de algunos sistemas relacionados con las emisiones.
+            </p>
+          </div>
+        </article>
+
+        <!-- DYNO -->
+        <article class="card">
+          <img
+            src="https://cdn.skoda-storyboard.com/2019/07/emission-center-testing-skoda-car.JPG-1440x960.jpg"
+            alt="Automóvil en un dinamómetro de pruebas"
+          >
+
+          <div class="card-content">
+            <span class="card-number">03 · PRUEBA DINÁMICA</span>
+            <h3>Dinamómetro</h3>
+
+            <p>
+              Es un equipo con rodillos que permite simular condiciones
+              de conducción mientras el automóvil permanece en el centro
+              de verificación. Se utiliza para evaluar las emisiones
+              durante una prueba dinámica.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PARAMETERS -->
+  <section class="container" id="parametros">
+    <div class="section-heading">
+      <span class="tag">Análisis de combustión</span>
+      <h2>Parámetros que mide el analizador</h2>
+      <p>
+        Cada parámetro proporciona información sobre la combustión
+        y los contaminantes que produce el motor.
+      </p>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Parámetro</th>
+            <th>Nombre</th>
+            <th>Función</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td><strong>CO</strong></td>
+            <td>Monóxido de carbono</td>
+            <td>
+              Mide un gas contaminante producido por la combustión
+              incompleta del combustible.
+            </td>
+          </tr>
+
+          <tr>
+            <td><strong>HC</strong></td>
+            <td>Hidrocarburos</td>
+            <td>
+              Mide combustible que no se quemó completamente
+              dentro del motor.
+            </td>
+          </tr>
+
+          <tr>
+            <td><strong>CO₂</strong></td>
+            <td>Dióxido de carbono</td>
+            <td>
+              Permite evaluar la combustión del motor y forma parte
+              de la medición de gases de escape.
+            </td>
+          </tr>
+
+          <tr>
+            <td><strong>O₂</strong></td>
+            <td>Oxígeno</td>
+            <td>
+              Ayuda a identificar si la mezcla de aire y combustible
+              es adecuada y detectar condiciones de combustión.
+            </td>
+          </tr>
+
+          <tr>
+            <td><strong>NOx</strong></td>
+            <td>Óxidos de nitrógeno</td>
+            <td>
+              Mide gases contaminantes que se producen durante
+              la combustión a altas temperaturas.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- LIMITS -->
+  <section class="equipment-section" id="limites">
+    <div class="container">
+      <div class="section-heading">
+        <span class="tag">Normativa ambiental</span>
+        <h2>Límites de emisiones contaminantes</h2>
+        <p>
+          Ejemplo de límites indicados para una prueba dinámica
+          de vehículos de gasolina modelo 1991 en adelante.
+        </p>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Parámetro</th>
+              <th>Límite permitido</th>
+              <th>Unidad</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>HC (hidrocarburos)</td>
+              <td class="limit">100</td>
+              <td>ppm</td>
+            </tr>
+
+            <tr>
+              <td>CO (monóxido de carbono)</td>
+              <td class="limit">1.0</td>
+              <td>%</td>
+            </tr>
+
+            <tr>
+              <td>O₂ (oxígeno)</td>
+              <td class="limit">2.0</td>
+              <td>%</td>
+            </tr>
+
+            <tr>
+              <td>NOx (óxidos de nitrógeno)</td>
+              <td class="limit">1,500</td>
+              <td>ppm</td>
+            </tr>
+
+            <tr>
+              <td>CO + CO₂ (dilución)</td>
+              <td class="limit">13 – 16.5</td>
+              <td>%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="important">
+        <h3>⚠ Importante</h3>
+        <p>
+          Los valores representan límites máximos que el vehículo
+          no debe sobrepasar, no valores mínimos de contaminación.
+          Para CO + CO₂ se establece un intervalo con mínimo
+          y máximo. Los límites aplicables pueden variar según
+          el combustible, modelo del vehículo, tipo de prueba
+          y normativa vigente.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="proceso">
+    <div class="container">
+      <div class="section-heading">
+        <span class="tag">Procedimiento general</span>
+        <h2>¿Cómo se realiza la verificación?</h2>
+        <p>
+          De manera general, el vehículo pasa por diferentes revisiones
+          para evaluar su estado y sus emisiones contaminantes.
+        </p>
+      </div>
+
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Recepción</h3>
+          <p>
+            Se registran los datos del vehículo y se revisan
+            sus condiciones iniciales.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Diagnóstico</h3>
+          <p>
+            Se revisan los sistemas electrónicos mediante el escáner OBD,
+            cuando el procedimiento lo requiere.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Medición</h3>
+          <p>
+            Se analizan los gases de escape con los instrumentos
+            correspondientes y bajo el tipo de prueba aplicable.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">4</div>
+          <h3>Resultado</h3>
+          <p>
+            Se comparan los resultados obtenidos con los límites
+            establecidos para determinar el cumplimiento.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCLUSION -->
+  <section class="container">
+    <div class="conclusion">
+      <h2>La tecnología al servicio del medio ambiente</h2>
+
+      <p>
+        Las herramientas utilizadas en la verificación vehicular son
+        fundamentales para conocer el nivel de emisiones contaminantes
+        de un automóvil. El analizador de gases, el escáner OBD y
+        el dinamómetro permiten obtener información que ayuda a evaluar
+        el funcionamiento del vehículo, detectar posibles fallas y
+        contribuir al cuidado de la calidad del aire.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <h3>AutoCheck | Verificación Vehicular</h3>
+
+    <p>
+      Tecnología automotriz para un aire más limpio.
+    </p>
+
+    <a href="#inicio" class="back-top">↑ Volver al inicio</a>
+
+    <p style="margin-top: 20px;">
+      © 2026 · Proyecto informativo
+    </p>
+  </footer>
+
+</body>
+</html>
